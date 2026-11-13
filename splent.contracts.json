@@ -527,6 +527,25 @@
         "hooks": [],
         "routes": true
       }
+    },
+    "splent_feature_lab_sessions": {
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.0",
+      "extensible": {
+        "services": [
+          "LabSessionService"
+        ],
+        "templates": [
+          "lab_sessions/blocked.html",
+          "lab_sessions/chat.html",
+          "lab_sessions/over.html",
+          "lab_sessions/session.html"
+        ],
+        "models": [
+          "LabSession"
+        ],
+        "hooks": [],
+        "routes": true
+      }
     }
   }
 }
