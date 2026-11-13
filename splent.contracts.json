@@ -470,7 +470,7 @@
       }
     },
     "splent_feature_lab_storage": {
-      "entry": "splent_io/splent_feature_lab_storage@v0.2.0",
+      "entry": "splent_io/splent_feature_lab_storage@v0.3.0",
       "extensible": {
         "services": [
           "LabStorageService"
@@ -510,6 +510,20 @@
         "models": [
           "NodeSample"
         ],
+        "hooks": [],
+        "routes": true
+      }
+    },
+    "splent_feature_file_manager": {
+      "entry": "splent_io/splent_feature_file_manager@v0.1.0",
+      "extensible": {
+        "services": [
+          "FileManagerService"
+        ],
+        "templates": [
+          "file_manager/index.html"
+        ],
+        "models": [],
         "hooks": [],
         "routes": true
       }
