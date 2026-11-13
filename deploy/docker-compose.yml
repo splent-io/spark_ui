@@ -1,0 +1,70 @@
+name: spark_ui_deploy
+x-required:
+  SECRET_KEY: ${SECRET_KEY:?SECRET_KEY is required, set it in .env}
+  MARIADB_PASSWORD: ${MARIADB_PASSWORD:?MARIADB_PASSWORD is required, set it in .env}
+  MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?MARIADB_ROOT_PASSWORD is required,
+    set it in .env}
+services:
+  spark_ui_web_deploy:
+    image: ${SPLENT_IMAGE:-spark_ui:0.0.1}
+    container_name: spark_ui_web_deploy
+    restart: unless-stopped
+    env_file:
+    - .env
+    ports:
+    - ${SPLENT_WEB_BIND_HOST:-0.0.0.0}:${SPLENT_WEB_PORT:-5745}:5000
+    volumes:
+    - spark_ui_web_deploy_storage:${SPLENT_STORAGE_DIR:-/workspace/spark_ui/storage}
+    - spark_ui_web_deploy_uploads:/workspace/spark_ui/src/spark_ui/static/uploads
+    - spark_ui_web_deploy_protected_uploads:${PROTECTED_UPLOADS_DIR:-/workspace/spark_ui/protected_uploads}
+    - spark_ui_web_deploy_archive:${ARCHIVE_DIR:-/workspace/spark_ui/archive}
+    depends_on:
+      spark_ui_db_deploy:
+        condition: service_healthy
+    command:
+    - bash
+    - -c
+    - bash /workspace/spark_ui/entrypoints/entrypoint.prod.sh
+    healthcheck:
+      test:
+      - CMD
+      - python3
+      - -c
+      - "import http.client as h\ndef status(path):\n    c = h.HTTPConnection('127.0.0.1',\
+        \ 5000, timeout=4)\n    c.request('GET', path)\n    return c.getresponse().status\n\
+        ready = status('/readyz')\nok = ready == 200 if ready in (200, 503) else status('/')\
+        \ < 500\nraise SystemExit(not ok)\n"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 180s
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.spark_ui.prod
+      args:
+        SPLENT_FORGE_HOST: git.splent.io
+  spark_ui_db_deploy:
+    image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    container_name: spark_ui_db_deploy
+    restart: unless-stopped
+    env_file:
+    - .env
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+    - ${SPLENT_DB_BIND_HOST:-127.0.0.1}:${SPLENT_DB_PORT:-33805}:3306
+    volumes:
+    - spark_ui_db_deploy_data:/var/lib/mysql
+    healthcheck:
+      test:
+      - CMD-SHELL
+      - mariadb -u$${MARIADB_USER} -p$${MARIADB_PASSWORD} -e 'SELECT 1'
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+volumes:
+  spark_ui_db_deploy_data: null
+  spark_ui_web_deploy_storage: null
+  spark_ui_web_deploy_uploads: null
+  spark_ui_web_deploy_protected_uploads: null
+  spark_ui_web_deploy_archive: null

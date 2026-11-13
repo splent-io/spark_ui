@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=80.3.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spark_ui"
+version = "0.0.1"
+description = "spark_ui is an app built with SPLENT (https://www.splent.io)"
+readme = "README.md"
+requires-python = ">=3.13"
+
+dependencies = [
+
+]
+
+[project.optional-dependencies]
+dev = [
+    "watchdog>=4,<7",
+    "locust",
+    "selenium",
+    "webdriver-manager"
+]
+
+core = [
+    "splent_framework"
+]
+
+[tool.splent]
+cli_version = "1.63.1"
+features = ["splent-io/splent_feature_auth@v1.28.0", "splent-io/splent_feature_public@v1.13.0", "splent-io/splent_feature_theme@v0.17.0", "splent-io/splent_feature_settings@v0.6.0", "splent-io/splent_feature_session_filesystem@v1.3.0", "splent-io/splent_feature_signup@v0.5.0", "splent-io/splent_feature_admin@v1.10.2", "splent-io/splent_feature_account_approval@v0.1.0", "splent-io/splent_feature_reservations@v0.1.0", "splent-io/splent_feature_model_memory@v0.1.0", "splent-io/splent_feature_lab_storage@v0.1.0", "splent-io/splent_feature_skin_console@v0.1.0", "splent-io/splent_feature_node_monitor@v0.1.0"]
+features_dev = []
+features_prod = []
+spl = "labcompute"
+
+[tool.splent.spl_model]
+mirror = "uvlhub.io"
+doi = ""
+concept_doi = ""
+version = ""
+file = "labcompute.uvl"
+
+[tool.splent.csp]
+
+[tool.splent.config]
+SITE_NAME = "Spark diverso"
+SITE_LOGO = "media/logos/logo.svg"
+THEME_TOKENS = '{"primary":"#0078d4"}'
+BABEL_DEFAULT_LOCALE = "es"
+BABEL_SUPPORTED_LOCALES = "es,en"
+AUTH_LANDING_ENDPOINT = "reservations.calendar"
+ACCOUNT_APPROVAL_DOMAINS = "us.es,alum.us.es"
+# Reservas: never (se confirman solas), long (las largas o con todos los equipos) o always
+RESERVATIONS_APPROVAL = "never"
+
+[tool.splent.runtime]
+splent_framework = "1.33.0"
+splent_cli = "1.63.1"
+gunicorn = ">=23,<24"
+
+[tool.splent.layout]
+base_template = "base_template.html"
+hooks = [
+    "layout.head.css",
+    "layout.sidebar.top",
+    "layout.anonymous_sidebar",
+    "layout.authenticated_sidebar",
+    "layout.sidebar.authenticated.items",
+    "layout.navbar.anonymous",
+    "layout.navbar.authenticated",
+    "layout.footer",
+    "layout.scripts",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

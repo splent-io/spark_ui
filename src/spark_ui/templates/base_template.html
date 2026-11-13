@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang | default('en') }}">
+
+{#- The application shell, the template shell('app') names. It draws the
+    menus from the framework's menu registry, menu_sections() in the sidebar
+    and user_menu_sections() in the account menu, the entries features
+    register in their init_feature, and opens the widget slots every
+    application shell provides (layout.head.css, layout.header.menu,
+    layout.navbar.items, layout.navbar.user, layout.footer, layout.scripts).
+    Next to the registry, a menu slot draws only the features that register
+    no entry (menu_slot), so a link a feature adds through the slot shows
+    and the entries of a feature that does both do not show twice. While
+    the registry has nothing for the account, the menu slots are the whole
+    menu. -#}
+{%- macro slot(name) -%}
+{% for hook in get_template_hooks(name) %}{{ hook() | safe }}
+{% endfor %}
+{%- endmacro -%}
+
+{%- macro menu_slots(names) -%}
+{% if menu_slot is defined %}{% for name in names %}{% for hook in menu_slot(name) %}{{ hook() | safe }}
+{% endfor %}{% endfor %}{% endif %}
+{%- endmacro -%}
+
+{%- macro sidebar_section(section) -%}
+{% if section.label %}<li class="sidebar-header">{{ section.label }}</li>{% endif %}
+{% for entry in section.entries %}
+<li class="sidebar-item{{ ' active' if entry.active }}">
+    <a class="sidebar-link" href="{{ entry.url }}"{% if entry.aria_current %} aria-current="{{ entry.aria_current }}"{% endif %}{% if entry.external %} target="_blank" rel="noopener"{% endif %}>
+        {% if entry.icon %}<i class="align-middle" data-feather="{{ entry.icon }}"></i>{% endif %}
+        <span class="align-middle">{{ entry.label }}</span>
+        {% if entry.badge %}<span class="badge bg-primary ms-1">{{ entry.badge }}</span>{% endif %}
+    </a>
+</li>
+{% endfor %}
+{%- endmacro -%}
+
+{%- set _menu_sections = menu_sections() if menu_sections is defined else [] -%}
+{%- set _user_menu_sections = user_menu_sections() if user_menu_sections is defined else [] -%}
+{%- set _signed_in = current_user is defined and current_user.is_authenticated -%}
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="App generated with SPLENT (www.splent.io)">
+
+    {#- A page names itself in the title block, or sets the variable title,
+        and the site's name follows it. -#}
+    {% set _page_title %}{% block title %}{{ title if title is defined else '' }}{% endblock %}{% endset %}
+    {% set _page_title = _page_title | trim %}
+    {# theme's site_title() appends the site name unless the page already did
+       (auth's login names it itself), so it is not said twice. #}
+    {% if site_title is defined %}
+    <title>{{ site_title(_page_title) }}</title>
+    {% else %}
+    <title>{{ (_page_title ~ ' · ' if _page_title else '') ~ (config.SITE_NAME or SPLENT_APP) }}</title>
+    {% endif %}
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+
+    {# No web fonts from a third party: every visit told Google who came, and
+       the content security policy had to let it in. Inter is used where the
+       machine has it and the system's sans-serif elsewhere; a product that
+       wants it everywhere ships the font files with its static assets. #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/own.css') }}">
+
+    {% block head_extra %}{% endblock %}
+    {% block head %}{% endblock %}
+
+    {{ slot("layout.head.css") }}
+</head>
+
+<body>
+<div class="wrapper">
+
+    <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+    <nav id="sidebar" class="sidebar js-sidebar">
+        <div class="sidebar-content js-simplebar">
+
+            <a class="sidebar-brand{% if config.SITE_LOGO %} sidebar-brand--logo{% endif %}" href="/">
+                {% if config.SITE_LOGO %}<img class="sidebar-brand__logo" src="{{ url_for('static', filename=config.SITE_LOGO) }}" alt="" width="28" height="28">{% endif %}
+                {# What the site calls itself, not what the code calls it.
+                   SPLENT_APP is the package name and is the last resort. #}
+                {{ config.SITE_NAME or SPLENT_APP }}
+            </a>
+
+            <ul class="sidebar-nav">
+                {% for section in _menu_sections %}
+                    {{ sidebar_section(section) }}
+                    {% if loop.last %}
+                        {% if current_user is defined and current_user.is_anonymous %}
+                            {{ menu_slots(["layout.anonymous_sidebar"]) }}
+                        {% elif _signed_in %}
+                            {{ menu_slots(["layout.authenticated_sidebar", "layout.sidebar.authenticated.items"]) }}
+                        {% endif %}
+                    {% endif %}
+                {% else %}
+                    {{ slot("layout.sidebar.top") }}
+                    {% if current_user is defined and current_user.is_anonymous %}
+                        <li class="sidebar-header">Get started</li>
+                        {{ slot("layout.anonymous_sidebar") }}
+                    {% elif _signed_in %}
+                        <li class="sidebar-header">Menu</li>
+                        {{ slot("layout.authenticated_sidebar") }}
+                        {{ slot("layout.sidebar.authenticated.items") }}
+                    {% endif %}
+                {% endfor %}
+            </ul>
+
+        </div>
+    </nav>
+
+    <!-- ── Main ────────────────────────────────────────────────────── -->
+    <div class="main">
+
+        <nav class="navbar navbar-expand navbar-light navbar-bg topbar">
+            <a class="sidebar-toggle js-sidebar-toggle">
+                <i class="hamburger align-self-center"></i>
+            </a>
+
+            {# WordPress keeps the site itself one click away from the toolbar,
+               so the operator always sees what the visitors see. #}
+            <a class="topbar-site" href="/">
+                <i class="align-middle" data-feather="external-link"></i>
+                <span>{{ config.SITE_NAME or SPLENT_APP }}</span>
+            </a>
+
+            {{ slot("layout.header.menu") }}
+
+            <div class="navbar-collapse collapse">
+                <ul class="navbar-nav navbar-align">
+
+                    {% set _navbar_items = slot("layout.navbar.items") %}
+                    {% if _navbar_items | trim %}
+                        <li class="nav-item">{{ _navbar_items }}</li>
+                    {% endif %}
+
+                    {% if site is defined and site.locales and site.locales | length > 1 %}
+                        <li class="nav-item topbar-lang">
+                            {% for lc in site.locales %}<a class="topbar-lang__opt {{ 'is-active' if lc == site.locale else '' }}" href="{{ url_for('theme.set_language', code=lc) }}">{{ lc | upper }}</a>{% endfor %}
+                        </li>
+                    {% endif %}
+
+                    {% set _who = slot("layout.navbar.user") if _signed_in else "" %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle topbar-user" href="#" data-bs-toggle="dropdown">
+                            <i class="align-middle" data-feather="user"></i>
+                            {% if _signed_in %}
+                                <span class="topbar-user__name">{{ current_user.email }}</span>
+                            {% endif %}
+                        </a>
+
+                        {% if _user_menu_sections or _who | trim %}
+                        <div class="dropdown-menu dropdown-menu-end">
+                            {% if _who | trim %}{{ _who }}{% if _user_menu_sections %}<div class="dropdown-divider"></div>{% endif %}{% endif %}
+                            {% for section in _user_menu_sections %}
+                                {% if not loop.first %}<div class="dropdown-divider"></div>{% endif %}
+                                {% if section.label %}<h6 class="dropdown-header">{{ section.label }}</h6>{% endif %}
+                                {% for entry in section.entries %}
+                                    <a class="dropdown-item{{ ' active' if entry.active }}" href="{{ entry.url }}"{% if entry.aria_current %} aria-current="{{ entry.aria_current }}"{% endif %}{% if entry.external %} target="_blank" rel="noopener"{% endif %}>
+                                        {% if entry.icon %}<i class="align-middle me-1" data-feather="{{ entry.icon }}"></i>{% endif %}
+                                        {{ entry.label }}{% if entry.badge %} <span class="badge bg-primary ms-1">{{ entry.badge }}</span>{% endif %}
+                                    </a>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                        {% elif current_user is defined and current_user.is_anonymous %}
+                            {{ slot("layout.navbar.anonymous") }}
+                        {% elif _signed_in %}
+                            {{ slot("layout.navbar.authenticated") }}
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="content">
+            <div class="container p-0">
+
+                {% block breadcrumb %}{% endblock %}
+
+                {# What a view flashed before it redirected here: a feature's
+                   "saved" or "not allowed" reaches the next page, and its
+                   tests can read it there. The page is rendered first, so a
+                   message it already shows in its own box (the login form)
+                   is not shown twice. #}
+                {%- set page_content %}{% block content %}{% endblock %}{% endset %}
+                {% for category, message in get_flashed_messages(with_categories=true) %}
+                {% if page_shows_flash is not defined or not page_shows_flash(page_content, message) %}
+                <div class="alert alert-{{ {'error': 'danger', 'message': 'info'}.get(category, category) }}" role="alert">{{ message }}</div>
+                {% endif %}
+                {% endfor %}
+
+                <div class="card">
+                    <div class="card-body">
+                        {{ page_content }}
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row text-muted">
+                    <div class="col-6 text-start">
+                        <p class="mb-0">
+                            {{ config.SITE_NAME or SPLENT_APP }}
+                        </p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <ul class="list-inline mb-0">
+                            {{ slot("layout.footer") }}
+                            <li class="list-inline-item"><a class="footer-made" href="https://splent.io" target="_blank" rel="noopener">Made with SPLENT</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+{{ slot("layout.scripts") }}
+
+{% block scripts %}{% endblock %}
+
+</body>
+
+</html>

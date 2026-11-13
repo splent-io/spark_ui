@@ -1,0 +1,80 @@
+# Environment variables
+.env
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+
+# PyCharm / JetBrains IDE files
+.idea/
+
+# Log files
+app.log
+app.log.*
+
+# macOS system files
+.DS_Store
+
+# Build artifacts and distribution directories
+build/
+dist/
+
+# Webpack bundles and source maps
+*.bundle.js
+*.bundle.js.map
+*.map
+
+# Coverage reports
+.coverage
+htmlcov/
+
+# pytest cache
+.pytest_cache/
+*.egg-info
+
+# Virtual environments
+venv/
+.venv/
+
+# Temporary files for testing and deployment
+uploads/
+
+# Runtime state, never code. instance/protected_uploads holds files a
+# feature keeps behind an access check, which for a course wiki means
+# material withheld until a release date. Committing it would put the very
+# content the product protects into a repository, so it is excluded here
+# rather than left to whoever notices.
+src/instance/
+
+# Node.js dependencies
+node_modules/
+
+# Feature symlinks at the product root, filled by product:resolve. Anchored,
+# because deploy/features/ is part of the deploy bundle (product:build copies
+# the Dockerfiles and files of feature services there) and a host that clones
+# the product has to find it, or docker compose cannot build those images.
+/features
+
+# Per-machine lifecycle state, written by the CLI: it records when each
+# feature was installed and migrated ON THIS MACHINE. Sharing it between
+# machines is meaningless, and versioning it makes every deployment pull
+# conflict with whatever the last machine recorded.
+splent.manifest.json
+
+# Real environment files. deploy/.env holds the database passwords and the
+# SECRET_KEY of a deployment, so it never leaves the host it was written on.
+# Only the *.example templates belong here.
+.env
+.env.*
+!.env.example
+!.env.dev.example
+!.env.prod.example
+
+# Versioned on purpose, although product:build writes them: a clean clone
+# deploys with git and docker alone, and builds the same image a release
+# published. deploy/ is the bundle a host runs. docker/requirements.lock,
+# splent.contracts.json and docker/spl/ pin what the image installs and reads,
+# next to the pins in pyproject.toml.
+# When a build changes them, commit the diff.
+
+# Host-specific additions to the deploy bundle (mounts, extra networks).
+/deploy/docker-compose.override.yml

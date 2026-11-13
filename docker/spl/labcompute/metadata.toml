@@ -1,0 +1,10 @@
+[spl]
+name = "labcompute"
+description = ""
+
+[spl.uvl]
+mirror = "uvlhub.io"
+doi = ""
+concept_doi = ""
+version = ""
+file = "labcompute.uvl"

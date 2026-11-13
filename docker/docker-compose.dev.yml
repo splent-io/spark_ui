@@ -1,0 +1,99 @@
+services:
+
+  spark_ui_web:
+    build:
+      context: /workspace
+      dockerfile: /workspace/spark_ui/docker/Dockerfile.spark_ui.dev
+    container_name: spark_ui_web
+    # PID 1 is tail, which never reaps a process: every child a docker exec
+    # left behind stayed a zombie until the container could fork no more.
+    init: true
+    volumes:
+      - ${SPLENT_HOST_PROJECT_DIR}:/workspace
+      # Features are pip-installed into the container each time it is
+      # created, and product:down removes it. Keeping pip's cache in a volume
+      # means a restart installs them from local wheels instead of
+      # downloading every dependency again.
+      - spark_ui_pip_cache:/root/.cache/pip
+    env_file:
+      - /workspace/spark_ui/docker/.env
+    environment:
+      # Wire the e2e layer to the grid below. The target URL is resolved by
+      # the browser, so it must name a host the browser container can reach.
+      SELENIUM_GRID_URL: http://spark_ui_selenium_hub:4444
+      SELENIUM_TARGET_URL: http://spark_ui_web:5000
+      # Bytecode outside the working copies, whoever runs Python here: a
+      # root exec left root's __pycache__ in the features' copies.
+      PYTHONPYCACHEPREFIX: /tmp/splent-pycache
+    ports:
+      - "5745:5000"
+      # Locust web interface, served from inside this container by
+      # 'splent locust'.
+      - "8834:8089"
+    depends_on:
+      spark_ui_db:
+        condition: service_healthy
+    networks:
+      - splent_network
+    command: [ "tail", "-f", "/dev/null" ]
+
+  spark_ui_db:
+    image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
+    container_name: spark_ui_db
+    env_file:
+      - /workspace/spark_ui/docker/.env
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "33805:3306"
+    volumes:
+      - spark_ui_db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb -u$${MARIADB_USER} -p$${MARIADB_PASSWORD} -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+      start_interval: 1s
+    networks:
+      - splent_network
+
+  spark_ui_selenium_hub:
+    image: selenium/hub:4.52.0-20261101@sha256:454867753dae49cdaeaccc398bc648e9817ba29178b459cf004bd84fb60d6e93
+    container_name: spark_ui_selenium_hub
+    networks:
+      - splent_network
+
+  spark_ui_selenium_chrome:
+    image: selenium/node-chrome:4.52.0-20261101@sha256:faf10f796364a535fdb4e5aa5101c9300482788ccc0935258fc76f92f21b4196
+    container_name: spark_ui_selenium_chrome
+    shm_size: 2gb
+    environment:
+      SE_EVENT_BUS_HOST: spark_ui_selenium_hub
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
+    depends_on:
+      - spark_ui_selenium_hub
+    networks:
+      - splent_network
+
+  spark_ui_selenium_firefox:
+    image: selenium/node-firefox:4.52.0-20261101@sha256:78ff2af4e0a66bb253d7a49c365937b50dae3a4211534d3fa4db6d66e19b6f22
+    container_name: spark_ui_selenium_firefox
+    shm_size: 2gb
+    environment:
+      SE_EVENT_BUS_HOST: spark_ui_selenium_hub
+      SE_EVENT_BUS_PUBLISH_PORT: 4442
+      SE_EVENT_BUS_SUBSCRIBE_PORT: 4443
+    depends_on:
+      - spark_ui_selenium_hub
+    networks:
+      - splent_network
+
+volumes:
+  spark_ui_db_data:
+  spark_ui_pip_cache:
+
+networks:
+  splent_network:
+    external: true
+    name: ${SPLENT_NETWORK:-splent_network}
