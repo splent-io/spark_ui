@@ -2,7 +2,7 @@
   "format": 1,
   "features": {
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.28.0",
+      "entry": "splent_io/splent_feature_auth@v1.28.1",
       "extensible": {
         "services": [
           "AuthenticationService",
@@ -306,7 +306,7 @@
       }
     },
     "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.6.0",
+      "entry": "splent_io/splent_feature_settings@v0.6.1",
       "extensible": {
         "services": [
           "SettingsService"
@@ -364,7 +364,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.5.0",
+      "entry": "splent_io/splent_feature_signup@v0.6.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -395,7 +395,7 @@
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.10.2",
+      "entry": "splent_io/splent_feature_admin@v1.10.3",
       "extensible": {
         "services": [
           "AdminService"
@@ -419,7 +419,7 @@
       }
     },
     "splent_feature_account_approval": {
-      "entry": "splent_io/splent_feature_account_approval@v0.1.0",
+      "entry": "splent_io/splent_feature_account_approval@v0.2.0",
       "extensible": {
         "services": [
           "AccountApprovalService"
@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.1.0",
+      "entry": "splent_io/splent_feature_reservations@v0.2.0",
       "extensible": {
         "services": [
           "ReservationService"
@@ -443,6 +443,7 @@
         "templates": [
           "reservations/admin_pending.html",
           "reservations/calendar.html",
+          "reservations/everyone.html",
           "reservations/help.html",
           "reservations/mine.html",
           "reservations/new.html"
@@ -469,7 +470,7 @@
       }
     },
     "splent_feature_lab_storage": {
-      "entry": "splent_io/splent_feature_lab_storage@v0.1.0",
+      "entry": "splent_io/splent_feature_lab_storage@v0.2.0",
       "extensible": {
         "services": [
           "LabStorageService"
