@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.5",
+      "entry": "splent_io/splent_feature_reservations@v0.2.6",
       "extensible": {
         "services": [
           "ReservationService"
@@ -458,7 +458,7 @@
       }
     },
     "splent_feature_model_memory": {
-      "entry": "splent_io/splent_feature_model_memory@v0.1.1",
+      "entry": "splent_io/splent_feature_model_memory@v0.1.2",
       "extensible": {
         "services": [],
         "templates": [
@@ -471,7 +471,7 @@
       }
     },
     "splent_feature_lab_storage": {
-      "entry": "splent_io/splent_feature_lab_storage@v0.3.0",
+      "entry": "splent_io/splent_feature_lab_storage@v0.3.1",
       "extensible": {
         "services": [
           "LabStorageService"
@@ -488,7 +488,7 @@
       }
     },
     "splent_feature_skin_console": {
-      "entry": "splent_io/splent_feature_skin_console@v0.1.0",
+      "entry": "splent_io/splent_feature_skin_console@v0.1.1",
       "extensible": {
         "services": [],
         "templates": [],
@@ -530,7 +530,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.7",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.8",
       "extensible": {
         "services": [
           "LabSessionService"
