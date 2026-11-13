@@ -69,6 +69,12 @@
     {% block head %}{% endblock %}
 
     {{ slot("layout.head.css") }}
+    <style nonce="{{ csp_nonce() }}">
+    .app-crumbs { margin: 0 0 .9rem; font-size: .85rem; }
+    .app-crumbs .breadcrumb-item a { color: var(--s-text-secondary, #5b6678); text-decoration: none; }
+    .app-crumbs .breadcrumb-item a:hover { color: var(--s-primary, #0078d4); text-decoration: underline; }
+    .app-crumbs .breadcrumb-item.active { color: var(--s-text, #1b2433); font-weight: 500; }
+    </style>
 </head>
 
 <body>
@@ -178,7 +184,37 @@
         <main class="content">
             <div class="container p-0">
 
-                {% block breadcrumb %}{% endblock %}
+                {#- Where the reader is, read off the sidebar: its current
+                    entry (under its section, when that is not the main
+                    one), then the page itself when it is not that entry.
+                    A page that passes `breadcrumb` gets that list instead. #}
+                {% block breadcrumb %}
+                {%- if breadcrumb is defined and breadcrumb %}
+                    {%- set _trail = breadcrumb %}
+                {%- elif request.path != '/' %}
+                    {%- set _here = namespace(section=None, entry=None) %}
+                    {%- for section in _menu_sections %}{% for entry in section.entries %}{% if entry.active %}{% set _here.section = section %}{% set _here.entry = entry %}{% endif %}{% endfor %}{% endfor %}
+                    {%- set _trail = [{'label': _('Home'), 'url': '/'}] %}
+                    {%- if _here.section and _here.section.key != 'main' and _here.section.label %}{% set _trail = _trail + [{'label': _here.section.label, 'url': None}] %}{% endif %}
+                    {%- if _here.entry and _here.entry.url != '/' %}{% set _trail = _trail + [{'label': _here.entry.label, 'url': _here.entry.url}] %}{% endif %}
+                    {%- if _page_title and (not _here.entry or _page_title != _here.entry.label) %}{% set _trail = _trail + [{'label': _page_title, 'url': None}] %}{% endif %}
+                {%- endif %}
+                {%- if _trail is defined and _trail | length > 1 %}
+                <nav class="app-crumbs" aria-label="{{ _('Breadcrumb') }}">
+                    <ol class="breadcrumb mb-0">
+                        {%- for crumb in _trail %}
+                        {%- if loop.last %}
+                        <li class="breadcrumb-item active" aria-current="page">{{ crumb.label }}</li>
+                        {%- elif crumb.url %}
+                        <li class="breadcrumb-item"><a href="{{ crumb.url }}">{{ crumb.label }}</a></li>
+                        {%- else %}
+                        <li class="breadcrumb-item">{{ crumb.label }}</li>
+                        {%- endif %}
+                        {%- endfor %}
+                    </ol>
+                </nav>
+                {%- endif %}
+                {% endblock %}
 
                 {# What a view flashed before it redirected here: a feature's
                    "saved" or "not allowed" reaches the next page, and its
