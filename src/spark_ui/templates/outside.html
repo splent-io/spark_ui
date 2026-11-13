@@ -1,0 +1,21 @@
+{#- The shell for someone who has not got in yet: the home page, logging in
+    and asking for an account (SPLENT_SHELL_PUBLIC and AUTH_LOGIN_LAYOUT).
+    The theme's public shell with another look, so being outside never
+    looks like being inside: dark, no breadcrumbs, the footer down to one
+    line. A page without a hero of its own (login, sign-up) gets the
+    outside.aside column beside it, which says what the site is for. -#}
+{% extends "public_base.html" %}
+
+{% block head %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/outside.css') }}">
+{% endblock %}
+
+{% block hero %}
+{% set aside = render_template_hooks("outside.aside") %}
+{% if aside %}
+<aside class="outside-pitch">
+    <div class="outside-pitch__inner">{{ aside }}</div>
+</aside>
+{% endif %}
+{% endblock %}

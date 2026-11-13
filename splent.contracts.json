@@ -364,7 +364,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.6.0",
+      "entry": "splent_io/splent_feature_signup@v0.6.1",
       "extensible": {
         "services": [],
         "templates": [
@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.4",
+      "entry": "splent_io/splent_feature_reservations@v0.2.5",
       "extensible": {
         "services": [
           "ReservationService"

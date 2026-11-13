@@ -27,7 +27,7 @@ core = [
 
 [tool.splent]
 cli_version = "1.63.1"
-features = ["splent-io/splent_feature_auth@v1.28.1", "splent-io/splent_feature_public@v1.13.0", "splent-io/splent_feature_theme@v0.17.0", "splent-io/splent_feature_settings@v0.6.1", "splent-io/splent_feature_session_filesystem@v1.3.0", "splent-io/splent_feature_signup@v0.6.0", "splent-io/splent_feature_admin@v1.10.3", "splent-io/splent_feature_account_approval@v0.2.0", "splent-io/splent_feature_reservations@v0.2.4", "splent-io/splent_feature_model_memory@v0.1.1", "splent-io/splent_feature_lab_storage@v0.3.0", "splent-io/splent_feature_skin_console@v0.1.0", "splent-io/splent_feature_node_monitor@v0.1.0", "splent-io/splent_feature_file_manager@v0.1.4", "splent-io/splent_feature_lab_sessions@v0.1.7"]
+features = ["splent-io/splent_feature_auth@v1.28.1", "splent-io/splent_feature_public@v1.13.0", "splent-io/splent_feature_theme@v0.17.0", "splent-io/splent_feature_settings@v0.6.1", "splent-io/splent_feature_session_filesystem@v1.3.0", "splent-io/splent_feature_signup@v0.6.1", "splent-io/splent_feature_admin@v1.10.3", "splent-io/splent_feature_account_approval@v0.2.0", "splent-io/splent_feature_reservations@v0.2.5", "splent-io/splent_feature_model_memory@v0.1.1", "splent-io/splent_feature_lab_storage@v0.3.0", "splent-io/splent_feature_skin_console@v0.1.0", "splent-io/splent_feature_node_monitor@v0.1.0", "splent-io/splent_feature_file_manager@v0.1.4", "splent-io/splent_feature_lab_sessions@v0.1.7"]
 features_dev = []
 features_prod = []
 spl = "labcompute"
@@ -51,6 +51,10 @@ AUTH_LANDING_ENDPOINT = "reservations.calendar"
 ACCOUNT_APPROVAL_DOMAINS = "us.es,alum.us.es"
 # Reservas: never (se confirman solas), long (las largas o con todos los equipos) o always
 RESERVATIONS_APPROVAL = "never"
+# Fuera (portada, entrar, pedir cuenta): su propio aspecto y sin migas
+SPLENT_SHELL_PUBLIC = "outside.html"
+AUTH_LOGIN_LAYOUT = "outside.html"
+SITE_BREADCRUMBS = "off"
 
 [tool.splent.runtime]
 splent_framework = "1.33.0"
@@ -69,6 +73,7 @@ hooks = [
     "layout.navbar.authenticated",
     "layout.footer",
     "layout.scripts",
+    "outside.aside",
 ]
 
 # «My storage» (lab_storage) opens the file manager, so its own entry would
