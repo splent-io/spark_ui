@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.3",
+      "entry": "splent_io/splent_feature_reservations@v0.2.4",
       "extensible": {
         "services": [
           "ReservationService"
@@ -458,11 +458,12 @@
       }
     },
     "splent_feature_model_memory": {
-      "entry": "splent_io/splent_feature_model_memory@v0.1.0",
+      "entry": "splent_io/splent_feature_model_memory@v0.1.1",
       "extensible": {
         "services": [],
         "templates": [
-          "model_memory/checker.html"
+          "model_memory/checker.html",
+          "model_memory/models.html"
         ],
         "models": [],
         "hooks": [],
@@ -529,7 +530,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.4",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.5",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -537,12 +538,15 @@
         "templates": [
           "lab_sessions/blocked.html",
           "lab_sessions/chat.html",
-          "lab_sessions/none.html",
+          "lab_sessions/list.html",
           "lab_sessions/over.html",
           "lab_sessions/session.html"
         ],
         "models": [
-          "LabSession"
+          "CachedModel",
+          "LabSession",
+          "SavedSession",
+          "SessionResume"
         ],
         "hooks": [],
         "routes": true
