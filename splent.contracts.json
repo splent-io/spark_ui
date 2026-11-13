@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.6",
+      "entry": "splent_io/splent_feature_reservations@v0.2.7",
       "extensible": {
         "services": [
           "ReservationService"
@@ -488,7 +488,7 @@
       }
     },
     "splent_feature_skin_console": {
-      "entry": "splent_io/splent_feature_skin_console@v0.1.1",
+      "entry": "splent_io/splent_feature_skin_console@v0.1.2",
       "extensible": {
         "services": [],
         "templates": [],
@@ -500,7 +500,7 @@
       }
     },
     "splent_feature_node_monitor": {
-      "entry": "splent_io/splent_feature_node_monitor@v0.1.0",
+      "entry": "splent_io/splent_feature_node_monitor@v0.1.1",
       "extensible": {
         "services": [
           "NodeMonitorService"
@@ -516,7 +516,7 @@
       }
     },
     "splent_feature_file_manager": {
-      "entry": "splent_io/splent_feature_file_manager@v0.1.4",
+      "entry": "splent_io/splent_feature_file_manager@v0.1.5",
       "extensible": {
         "services": [
           "FileManagerService"
@@ -530,7 +530,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.8",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.9",
       "extensible": {
         "services": [
           "LabSessionService"

@@ -204,26 +204,6 @@ a:hover {
     gap: 0.25rem;
 }
 
-.topbar-site {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    margin-left: 0.5rem;
-    color: var(--s-text-secondary);
-    font-size: 0.84rem;
-    font-weight: 500;
-    transition: color var(--s-transition);
-}
-
-.topbar-site:hover {
-    color: var(--s-text);
-}
-
-.topbar-site svg {
-    width: 15px;
-    height: 15px;
-}
-
 .topbar-lang {
     display: inline-flex;
     align-items: center;
@@ -271,40 +251,21 @@ a:hover {
     font-weight: 500;
 }
 
-/* On a phone the site name and the address share one row with the menu
-   button. Each may shrink and ends in an ellipsis, so a long address no
-   longer runs off the right edge of the screen. */
+/* On a phone the address shares one row with the menu button. It may
+   shrink and ends in an ellipsis, so a long address never runs off the
+   right edge of the screen. */
 .topbar .navbar-collapse,
 .topbar .navbar-nav,
 .topbar-user {
     min-width: 0;
 }
 
-@media (max-width: 575.98px) {
-    .topbar-site {
-        min-width: 0;
-        white-space: nowrap;
-    }
-
-    .topbar-site span {
-        display: inline-block;
-        max-width: 8rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        vertical-align: middle;
-    }
-
+/* On a phone the account menu keeps only its icon (its aria-label says
+   what it is): with the machines' chips, the language switch and the menu
+   button, the address would push the bar past the screen. */
+@media (max-width: 767.98px) {
     .topbar-user__name {
-        max-width: 7.5rem;
-    }
-}
-
-/* On the narrowest phones the language switch and the address do not both
-   fit beside the site name, so the account menu keeps only its icon. */
-@media (max-width: 420px) {
-    .topbar-user__name {
-        display: none;
+        display: none !important;
     }
 }
 
@@ -979,4 +940,54 @@ a:hover {
 @media (min-width: 576px) {
     .modal-dialog { max-width: 500px; margin: 1.75rem auto; }
     .modal-dialog-centered { min-height: calc(100% - 3.5rem); }
+}
+
+
+/* ── The menu button and the sidebar as a drawer ──────────────────────
+   The button is a <button> now (keyboard, screen readers): it keeps the
+   look of the old link and a 44 px target. */
+.sidebar-toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--s-radius, .5rem);
+}
+
+.sidebar-toggle:hover {
+    background: var(--s-surface-hover, #f2f4f7);
+}
+
+/* On a narrow screen the sidebar slides over the page, with a veil behind
+   it, instead of pushing the page off the screen. A tap on the veil or
+   Escape closes it (base_template.html). */
+@media (max-width: 991.98px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1040;
+        box-shadow: 0 0 2rem rgba(0, 0, 0, .25);
+    }
+
+    .sidebar:not(.collapsed) {
+        box-shadow: none;
+    }
+
+    body.sidebar-open .main::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 1035;
+        background: rgba(11, 29, 58, .45);
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
 }

@@ -84,12 +84,12 @@
         font-size: .875rem !important; line-height: 1.25 !important;
     }
     .app-crumbs .breadcrumb { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: .25rem .5rem !important; margin: 0 !important; padding: 0 !important; background: none !important; font-size: inherit !important; }
-    .app-crumbs .breadcrumb-item { display: inline-flex !important; align-items: center !important; gap: .5rem !important; padding: 0 !important; color: var(--s-text-muted, #7a879b) !important; }
+    .app-crumbs .breadcrumb-item { display: inline-flex !important; align-items: center !important; gap: .5rem !important; padding: 0 !important; color: var(--s-text-muted, #5d6b82) !important; }
     .app-crumbs .breadcrumb-item + .breadcrumb-item::before {
         content: "" !important; float: none !important; padding: 0 !important;
         width: .38rem !important; height: .38rem !important; margin-right: .2rem !important;
-        border-top: 1.5px solid var(--s-text-muted, #7a879b) !important;
-        border-right: 1.5px solid var(--s-text-muted, #7a879b) !important;
+        border-top: 1.5px solid var(--s-text-muted, #5d6b82) !important;
+        border-right: 1.5px solid var(--s-text-muted, #5d6b82) !important;
         transform: rotate(45deg) !important; opacity: .7 !important;
     }
     .app-crumbs .breadcrumb-item a {
@@ -101,10 +101,14 @@
     .app-crumbs .breadcrumb-item a:hover { background: var(--s-primary-soft, #eef5fd) !important; color: var(--s-primary, #0078d4) !important; }
     .app-crumbs .breadcrumb-item.active { color: var(--s-text, #1b2433) !important; font-weight: 600 !important; }
     .app-crumbs .crumbs-home { width: 1rem !important; height: 1rem !important; flex: none !important; }
+    @media (max-width: 575.98px) {
+        .app-crumbs { padding: .45rem .75rem !important; min-height: 2.5rem !important; }
+    }
     </style>
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">{{ _('Skip to content') }}</a>
 <div class="wrapper">
 
     <!-- ── Sidebar ─────────────────────────────────────────────────── -->
@@ -148,16 +152,11 @@
     <div class="main">
 
         <nav class="navbar navbar-expand navbar-light navbar-bg topbar">
-            <a class="sidebar-toggle js-sidebar-toggle">
-                <i class="hamburger align-self-center"></i>
-            </a>
-
-            {# WordPress keeps the site itself one click away from the toolbar,
-               so the operator always sees what the visitors see. #}
-            <a class="topbar-site" href="/">
-                <i class="align-middle" data-feather="external-link"></i>
-                <span>{{ config.SITE_NAME or SPLENT_APP }}</span>
-            </a>
+            {# A real button: reachable by keyboard, announced as the menu, and
+               saying whether the menu is open (kept up to date below). #}
+            <button type="button" class="sidebar-toggle js-sidebar-toggle" aria-controls="sidebar" aria-expanded="true" aria-label="{{ _('Menu') }}">
+                <i class="hamburger align-self-center" aria-hidden="true"></i>
+            </button>
 
             {{ slot("layout.header.menu") }}
 
@@ -177,7 +176,7 @@
 
                     {% set _who = slot("layout.navbar.user") if _signed_in else "" %}
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle topbar-user" href="#" data-bs-toggle="dropdown">
+                        <a class="nav-link dropdown-toggle topbar-user" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ _('Account') }}">
                             <i class="align-middle" data-feather="user"></i>
                             {% if _signed_in %}
                                 <span class="topbar-user__name">{{ current_user.email }}</span>
@@ -208,7 +207,7 @@
             </div>
         </nav>
 
-        <main class="content">
+        <main class="content" id="main-content" tabindex="-1">
             <div class="container p-0">
 
                 {#- Where the reader is, read off the sidebar: its current
@@ -285,6 +284,32 @@
 </div>
 
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script nonce="{{ csp_nonce() }}">
+/* The sidebar. On a wide screen it sits beside the page and "collapsed"
+   hides it; on a narrow one it slides over the page and "collapsed" shows
+   it. Here: aria-expanded says which, and on a narrow screen a tap outside
+   or Escape closes it, as any drawer does. */
+(function () {
+    var bar = document.getElementById('sidebar');
+    var toggle = document.querySelector('.js-sidebar-toggle');
+    if (!bar || !toggle) return;
+    var narrow = window.matchMedia('(max-width: 991.98px)');
+    function open() { return narrow.matches === bar.classList.contains('collapsed'); }
+    function sync() {
+        var o = open();
+        toggle.setAttribute('aria-expanded', String(o));
+        document.body.classList.toggle('sidebar-open', narrow.matches && o);
+    }
+    function close() { if (narrow.matches && open()) { bar.classList.remove('collapsed'); sync(); toggle.focus(); } }
+    toggle.addEventListener('click', function () { setTimeout(sync, 0); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', function (e) {
+        if (narrow.matches && open() && !bar.contains(e.target) && !toggle.contains(e.target)) close();
+    });
+    (narrow.addEventListener ? narrow.addEventListener('change', sync) : narrow.addListener(sync));
+    sync();
+})();
+</script>
 
 {{ slot("layout.scripts") }}
 
