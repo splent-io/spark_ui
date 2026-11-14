@@ -530,13 +530,14 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.24",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.25",
       "extensible": {
         "services": [
           "LabSessionService"
         ],
         "templates": [
           "lab_sessions/admin_incidents.html",
+          "lab_sessions/admin_usage.html",
           "lab_sessions/blocked.html",
           "lab_sessions/chat.html",
           "lab_sessions/list.html",
