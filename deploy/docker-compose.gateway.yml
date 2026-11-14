@@ -1,4 +1,7 @@
-# Turned on with COMPOSE_FILE=docker-compose.yml:docker-compose.gateway.yml in .env.
+# Turned on with COMPOSE_FILE in .env. Setting it stops Compose loading
+# docker-compose.override.yml by itself, so list that one too where it exists
+# (it brings the storage key):
+# COMPOSE_FILE=docker-compose.yml:docker-compose.gateway.yml:docker-compose.override.yml
 # The gateway (splent_feature_lab_sessions) takes the public port and the
 # portal moves behind it, on the loopback. /console/<id>/ and /v1/ go, once
 # the portal says yes, to the machine running that booking.
