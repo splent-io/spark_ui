@@ -530,7 +530,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.18",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.19",
       "extensible": {
         "services": [
           "LabSessionService"
