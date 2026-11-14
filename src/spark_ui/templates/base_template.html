@@ -107,12 +107,11 @@
     /* console.css gives section titles a top margin: the first thing in a
        box sits on its edge, not 24px below it. */
     .card-body :is(h1, h2, h3, h4, h5, h6, .h5):first-child { margin-top: 0 !important; }
-    /* A page that fills the window (the chat) drops the trail, the frame
-       and the footer. */
+    /* A page that fills the window (the chat) keeps the trail and the card,
+       with less room around them, and drops the footer. */
     main.content:has(.page-fill) { padding-top: .75rem !important; padding-bottom: .75rem !important; }
-    main.content:has(.page-fill) .app-crumbs { display: none !important; }
-    .content > .container > .card:has(.page-fill) { border: 0 !important; box-shadow: none !important; background: transparent !important; margin: 0 !important; }
-    .content > .container > .card:has(.page-fill) > .card-body { padding: 0 !important; }
+    .content > .container > .card:has(.page-fill) { margin: 0 !important; }
+    .content > .container > .card:has(.page-fill) > .card-body { padding: 1rem 1.25rem !important; }
     .wrapper:has(.page-fill) .footer { display: none !important; }
     </style>
 </head>
