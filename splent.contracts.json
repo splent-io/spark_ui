@@ -639,7 +639,7 @@
       }
     },
     "splent_feature_alerts": {
-      "entry": "splent_io/splent_feature_alerts@v0.1.1",
+      "entry": "splent_io/splent_feature_alerts@v0.1.2",
       "extensible": {
         "services": [
           "AlertsService"
