@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.14",
+      "entry": "splent_io/splent_feature_reservations@v0.2.15",
       "extensible": {
         "services": [
           "ReservationService"
@@ -530,7 +530,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.19",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.20",
       "extensible": {
         "services": [
           "LabSessionService"
