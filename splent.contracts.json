@@ -471,7 +471,7 @@
       }
     },
     "splent_feature_lab_storage": {
-      "entry": "splent_io/splent_feature_lab_storage@v0.3.1",
+      "entry": "splent_io/splent_feature_lab_storage@v0.3.2",
       "extensible": {
         "services": [
           "LabStorageService"
@@ -516,7 +516,7 @@
       }
     },
     "splent_feature_file_manager": {
-      "entry": "splent_io/splent_feature_file_manager@v0.1.5",
+      "entry": "splent_io/splent_feature_file_manager@v0.1.6",
       "extensible": {
         "services": [
           "FileManagerService"
@@ -530,7 +530,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.26",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.27",
       "extensible": {
         "services": [
           "LabSessionService"
