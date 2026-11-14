@@ -25,9 +25,62 @@ body.cms-public {
 .cms-public .site-brand__name { color: #fff; }
 .cms-public .site-nav a { color: var(--out-text); }
 .cms-public .site-nav a:hover { color: #fff; }
-.cms-public .lang-switch__opt { color: var(--out-muted); }
-.cms-public .site-nav .lang-switch .lang-switch__opt.is-active { color: #fff; background: rgba(255, 255, 255, .12); }
-.cms-public .site-nav-toggle span { background: #fff; }
+.cms-public .site-nav { gap: 1rem; }
+.cms-public .site-nav__account { font-weight: 600; white-space: nowrap; }
+.cms-public .site-brand__name { white-space: nowrap; }
+
+/* Language: two segments in one outlined control, the chosen one solid. */
+.cms-public .lang-switch {
+    margin: 0;
+    padding: 2px;
+    gap: 2px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+}
+.cms-public .site-nav .lang-switch .lang-switch__opt {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    padding: .3rem .55rem;
+    border-radius: 6px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    line-height: 1;
+    color: var(--out-text);
+}
+.cms-public .site-nav .lang-switch .lang-switch__opt:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.cms-public .site-nav .lang-switch .lang-switch__opt.is-active { color: var(--out-bg); background: #fff; }
+
+/* Two entries need no menu button: on a phone they stay in the bar. */
+@media (max-width: 820px) {
+    .cms-public .site-header__inner { flex-wrap: nowrap; gap: .75rem; }
+    .cms-public .site-nav-toggle { display: none; }
+    .cms-public .site-nav {
+        display: flex;
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        gap: .75rem;
+        padding: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+    .cms-public .site-nav > * + * { border-top: 0; }
+    .cms-public .site-nav > a { min-height: 44px; }
+}
+@media (max-width: 400px) {
+    .cms-public .site-header__inner { gap: .5rem; }
+    .cms-public .site-brand { gap: .45rem; }
+    .cms-public .site-brand__name { font-size: 1rem; }
+    .cms-public .site-brand__logo { height: 30px !important; }
+    .cms-public .site-nav { gap: .5rem; }
+}
+/* The narrowest phones keep the logo; the home page says the name below. */
+@media (max-width: 360px) {
+    .cms-public .site-brand__name { display: none; }
+}
 
 /* Footer: one discreet line. */
 .cms-public .site-footer {
