@@ -1,0 +1,13 @@
+# Only the portal reaches it (no published port): the chat's web search.
+# The secret comes from SEARXNG_SECRET in .env.
+use_default_settings: true
+general:
+  instance_name: spark-diverso
+  contact_url: https://spark.diversolab.net/
+server:
+  limiter: false
+  image_proxy: false
+  public_instance: false
+search:
+  formats: [html, json]
+  safe_search: 0

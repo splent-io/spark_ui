@@ -9,6 +9,19 @@ services:
   spark_ui_web_deploy:
     ports: !override
       - 127.0.0.1:5745:5000
+    environment:
+      LAB_SESSIONS_SEARCH_URL: http://spark_ui_searxng:8080
+  # The chat's web search. Only the portal talks to it.
+  spark_ui_searxng:
+    image: searxng/searxng:2026.11.14-a7128d5d1@sha256:eb8b09ffa83aebbe8b8d3ded23cfd224b2d3b01db4f3af9eb03876ef6def6dda
+    container_name: spark_ui_searxng
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?SEARXNG_SECRET is required, set it in .env}
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID]
   spark_ui_gateway:
     image: nginx:1.29-alpine
     container_name: spark_ui_gateway
