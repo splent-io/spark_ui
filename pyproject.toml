@@ -27,7 +27,7 @@ core = [
 
 [tool.splent]
 cli_version = "1.63.1"
-features = ["splent-io/splent_feature_auth@v1.28.1", "splent-io/splent_feature_public@v1.13.0", "splent-io/splent_feature_theme@v0.17.0", "splent-io/splent_feature_settings@v0.6.1", "splent-io/splent_feature_session_filesystem@v1.3.0", "splent-io/splent_feature_signup@v0.6.1", "splent-io/splent_feature_admin@v1.10.3", "splent-io/splent_feature_account_approval@v0.2.0", "splent-io/splent_feature_reservations@v0.2.15", "splent-io/splent_feature_model_memory@v0.1.7", "splent-io/splent_feature_lab_storage@v0.3.1", "splent-io/splent_feature_skin_console@v0.1.2", "splent-io/splent_feature_node_monitor@v0.1.2", "splent-io/splent_feature_file_manager@v0.1.5", "splent-io/splent_feature_lab_sessions@v0.1.20"]
+features = ["splent-io/splent_feature_auth@v1.28.1", "splent-io/splent_feature_public@v1.13.0", "splent-io/splent_feature_theme@v0.17.0", "splent-io/splent_feature_settings@v0.6.1", "splent-io/splent_feature_session_filesystem@v1.3.0", "splent-io/splent_feature_signup@v0.6.1", "splent-io/splent_feature_admin@v1.10.3", "splent-io/splent_feature_account_approval@v0.2.0", "splent-io/splent_feature_reservations@v0.2.17", "splent-io/splent_feature_model_memory@v0.1.7", "splent-io/splent_feature_lab_storage@v0.3.1", "splent-io/splent_feature_skin_console@v0.1.2", "splent-io/splent_feature_node_monitor@v0.1.2", "splent-io/splent_feature_file_manager@v0.1.5", "splent-io/splent_feature_lab_sessions@v0.1.21", "splent-io/splent_feature_mail@v1.7.0", "splent-io/splent_feature_alerts@v0.1.1"]
 features_dev = []
 features_prod = []
 spl = "labcompute"
