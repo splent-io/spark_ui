@@ -11,3 +11,24 @@ server:
 search:
   formats: [html, json]
   safe_search: 0
+# The engines that answer this host with direct links. Brave now gives
+# relative /go/v1/ redirects SearXNG turns into links with no host (the chat
+# can neither read nor open them), DuckDuckGo asks for a CAPTCHA, and Google
+# and Qwant deny access (checked 2026-11-24). Google CSE stays on by default.
+engines:
+  - name: brave
+    disabled: true
+  - name: duckduckgo
+    disabled: true
+  - name: google
+    disabled: true
+  - name: qwant
+    disabled: true
+  - name: bing
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: mojeek
+    disabled: false
+  - name: startpage
+    disabled: false
