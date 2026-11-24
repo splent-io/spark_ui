@@ -42,9 +42,9 @@ branches = ["main"]
 
 [tool.splent.spl_model]
 mirror = "uvlhub.io"
-doi = "10.5281/zenodo.24206135"
+doi = "10.5281/zenodo.24500838"
 concept_doi = "10.5281/zenodo.24204436"
-version = "2"
+version = "3"
 file = "labcompute.uvl"
 
 [tool.splent.csp]
@@ -65,8 +65,8 @@ AUTH_LOGIN_LAYOUT = "outside.html"
 SITE_BREADCRUMBS = "off"
 
 [tool.splent.runtime]
-splent_framework = "1.33.0"
-splent_cli = "1.63.1"
+splent_framework = "1.35.0"
+splent_cli = "1.69.1"
 gunicorn = ">=23,<24"
 
 [tool.splent.layout]
