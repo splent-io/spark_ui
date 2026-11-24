@@ -220,7 +220,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.17.0",
+      "entry": "splent_io/splent_feature_theme@v0.17.1",
       "extensible": {
         "services": [],
         "templates": [
@@ -419,7 +419,7 @@
       }
     },
     "splent_feature_account_approval": {
-      "entry": "splent_io/splent_feature_account_approval@v0.2.0",
+      "entry": "splent_io/splent_feature_account_approval@v0.2.1",
       "extensible": {
         "services": [
           "AccountApprovalService"
@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.20",
+      "entry": "splent_io/splent_feature_reservations@v0.2.21",
       "extensible": {
         "services": [
           "ReservationService"
@@ -471,7 +471,7 @@
       }
     },
     "splent_feature_lab_storage": {
-      "entry": "splent_io/splent_feature_lab_storage@v0.3.2",
+      "entry": "splent_io/splent_feature_lab_storage@v0.3.3",
       "extensible": {
         "services": [
           "LabStorageService"
@@ -700,6 +700,180 @@
           "min": 30,
           "help": "Seconds between two looks at the registry."
         }
+      }
+    },
+    "splent_feature_apikeys": {
+      "entry": "splent_io/splent_feature_apikeys@v0.12.1",
+      "extensible": {
+        "services": [
+          "ApiTokenService"
+        ],
+        "templates": [
+          "apikeys/admin.html",
+          "apikeys/created.html",
+          "apikeys/identity_required.html",
+          "apikeys/index.html",
+          "apikeys/macros.html",
+          "apikeys/new.html",
+          "hooks/sidebar_tokens.html"
+        ],
+        "models": [
+          "ApiToken",
+          "ApiTokenResource"
+        ],
+        "hooks": [
+          "apikeys.sidebar.developer",
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      },
+      "config_schema": {
+        "APIKEYS_DEFAULT_TTL_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 90,
+          "min": 1,
+          "max": 365,
+          "help": "Days a key issued without an explicit expiry is good for."
+        },
+        "APIKEYS_MAX_TTL_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 365,
+          "min": 1,
+          "max": 365,
+          "help": "The longest life a token may be given, in days. Not below APIKEYS_DEFAULT_TTL_DAYS."
+        },
+        "APIKEYS_ALLOW_NO_EXPIRY": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether a token may be issued that never expires."
+        },
+        "APIKEYS_EXPIRY_NOTICE_DAYS": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            30,
+            7
+          ],
+          "help": "Days before a token expires its owner is mailed, once per threshold. Empty mails nothing.",
+          "items": "int"
+        },
+        "APIKEYS_REQUIRED_IDENTITY": {
+          "type": "str",
+          "bind": "derivation",
+          "default": "",
+          "help": "The sign-in provider an account has to have linked to create a token, such as orcid. Empty lets any account."
+        },
+        "APIKEYS_MAX_ACTIVE_TOKENS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 50,
+          "min": 0,
+          "help": "Tokens one account may hold that are neither revoked nor expired. 0 turns the cap off."
+        },
+        "APIKEYS_PURGE_AFTER_DAYS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 90,
+          "min": 1,
+          "help": "Days a revoked or expired token is kept before the purge command removes it."
+        },
+        "APIKEYS_REVOKE_ON": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [
+            "password_changed",
+            "account_disabled"
+          ],
+          "help": "What happening to an account revokes its tokens.",
+          "choices": [
+            "password_changed",
+            "account_disabled"
+          ]
+        },
+        "APIKEYS_MAX_LOGIN_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 5,
+          "min": 0,
+          "help": "Failed exchanges allowed from one address against one account in a window."
+        },
+        "APIKEYS_LOGIN_WINDOW_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 1,
+          "help": "The window the three budgets are counted over, in seconds."
+        },
+        "APIKEYS_MAX_ACCOUNT_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 20,
+          "min": 0,
+          "help": "Failed exchanges allowed against one account from every address together."
+        },
+        "APIKEYS_MAX_ADDRESS_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 200,
+          "min": 0,
+          "help": "Failed exchanges allowed from one address against every account together."
+        },
+        "APIKEYS_THROTTLE_MAX_KEYS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10000,
+          "min": 1,
+          "help": "Counters one worker holds while auth's shared table is missing."
+        },
+        "APIKEYS_MAX_BODY_BYTES": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 8192,
+          "min": 1,
+          "help": "Largest body accepted on the token endpoints, in bytes."
+        },
+        "APIKEYS_PUBLIC_READS_PER_MINUTE": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 60,
+          "min": 0,
+          "max": 100000,
+          "help": "Calls a client without a token may make each minute from one address to the public routes. 0 asks every caller for a token."
+        },
+        "APIKEYS_SCOPES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "help": "The registered scopes this product hands out. Empty offers every one."
+        },
+        "APIKEYS_DEFAULT_SCOPES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "help": "What a token gets when its creator does not choose. Empty grants the offered scopes registered as a default."
+        },
+        "APIKEYS_HEADER_ALIASES": {
+          "type": "list",
+          "bind": "derivation",
+          "default": [],
+          "pattern": "[A-Za-z0-9!#$%&'*+.^_`|~-]+",
+          "help": "Request headers besides Authorization: Bearer that carry the raw token."
+        }
+      }
+    },
+    "splent_feature_mcp": {
+      "entry": "splent_io/splent_feature_mcp@v0.1.0",
+      "extensible": {
+        "services": [],
+        "templates": [
+          "mcp/connect.html"
+        ],
+        "models": [],
+        "hooks": [],
+        "routes": true
       }
     }
   }
