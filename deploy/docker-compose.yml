@@ -8,7 +8,7 @@ x-required:
     set it in .env}
 services:
   spark_ui_web_deploy:
-    image: ${SPLENT_IMAGE:-spark_ui:0.0.1}
+    image: ${SPLENT_IMAGE:-git.splent.io/splent-io/spark_ui:stable}
     container_name: spark_ui_web_deploy
     restart: unless-stopped
     env_file:
@@ -40,11 +40,6 @@ services:
       timeout: 5s
       retries: 3
       start_period: 180s
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile.spark_ui.prod
-      args:
-        SPLENT_FORGE_HOST: git.splent.io
   spark_ui_db_deploy:
     image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
     container_name: spark_ui_db_deploy

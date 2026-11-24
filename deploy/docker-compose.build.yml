@@ -1,0 +1,9 @@
+services:
+  spark_ui_web_deploy:
+    image: spark_ui:0.1.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.spark_ui.prod
+      args:
+        SPLENT_FORGE_HOST: git.splent.io
+    pull_policy: build
