@@ -920,7 +920,7 @@
       }
     },
     "splent_feature_workgroups": {
-      "entry": "splent_io/splent_feature_workgroups@v0.1.1",
+      "entry": "splent_io/splent_feature_workgroups@v0.2.0",
       "extensible": {
         "services": [
           "WorkgroupsService"
@@ -928,7 +928,8 @@
         "templates": [
           "workgroups/admin.html",
           "workgroups/group.html",
-          "workgroups/mine.html"
+          "workgroups/mine.html",
+          "workgroups/new.html"
         ],
         "models": [
           "Workgroup",
