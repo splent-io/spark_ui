@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.24",
+      "entry": "splent_io/splent_feature_reservations@v0.2.25",
       "extensible": {
         "services": [
           "ReservationService"
@@ -531,7 +531,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.35",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.36",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -917,6 +917,39 @@
           "min": 1,
           "help": "Seconds a reset link works."
         }
+      }
+    },
+    "splent_feature_workgroups": {
+      "entry": "splent_io/splent_feature_workgroups@v0.1.1",
+      "extensible": {
+        "services": [
+          "WorkgroupsService"
+        ],
+        "templates": [
+          "workgroups/admin.html",
+          "workgroups/group.html",
+          "workgroups/mine.html"
+        ],
+        "models": [
+          "Workgroup",
+          "WorkgroupMember"
+        ],
+        "hooks": [],
+        "routes": true
+      }
+    },
+    "splent_feature_lab_groups": {
+      "entry": "splent_io/splent_feature_lab_groups@v0.1.0",
+      "extensible": {
+        "services": [
+          "LabGroupsService"
+        ],
+        "templates": [],
+        "models": [
+          "LabGroupFolder"
+        ],
+        "hooks": [],
+        "routes": true
       }
     }
   }
