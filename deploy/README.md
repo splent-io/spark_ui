@@ -12,6 +12,7 @@ docker compose up -d
 `docker compose up` refuses to start until these are set in `.env`,
 and names the one that is missing.
 
+- `AUTODEPLOY_SECRET`
 - `SECRET_KEY`
 - `MARIADB_PASSWORD`
 - `MARIADB_ROOT_PASSWORD`
