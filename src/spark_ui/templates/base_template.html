@@ -277,6 +277,7 @@
                     <div class="col-6 text-start">
                         <p class="mb-0">
                             {{ config.SITE_NAME or SPLENT_APP }}
+                            {% if APP_VERSION and APP_VERSION != 'unknown' %}<span class="footer-version">v{{ APP_VERSION }}</span>{% endif %}
                         </p>
                     </div>
                     <div class="col-6 text-end">

@@ -815,6 +815,16 @@ a:hover {
     color: var(--s-text-muted) !important;
 }
 
+.footer-version {
+    margin-left: .4rem;
+    padding: .05rem .4rem;
+    border-radius: 999px;
+    background: var(--s-surface-hover, #f1f3f7);
+    font-size: .72rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+}
+
 .footer-made {
     color: var(--s-text-muted);
     text-decoration: none;
