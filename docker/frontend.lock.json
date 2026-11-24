@@ -42,6 +42,7 @@
   },
   "legacy": [
     "splent_feature_auth",
+    "splent_feature_reset",
     "splent_feature_settings"
   ]
 }

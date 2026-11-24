@@ -557,7 +557,7 @@
       }
     },
     "splent_feature_mail": {
-      "entry": "splent_io/splent_feature_mail@v1.7.0",
+      "entry": "splent_io/splent_feature_mail@v1.8.0",
       "extensible": {
         "services": [
           "MailService"
@@ -636,11 +636,21 @@
           "default": 30,
           "min": 1,
           "help": "Days a mail sent or given up on stays in the outbox."
+        },
+        "MAIL_LAYOUT": {
+          "type": "enum",
+          "bind": "derivation",
+          "default": "",
+          "help": "Empty sends a text mail alone; branded adds an HTML part in the site's colours.",
+          "choices": [
+            "",
+            "branded"
+          ]
         }
       }
     },
     "splent_feature_alerts": {
-      "entry": "splent_io/splent_feature_alerts@v0.1.3",
+      "entry": "splent_io/splent_feature_alerts@v0.1.4",
       "extensible": {
         "services": [
           "AlertsService"
@@ -703,7 +713,7 @@
       }
     },
     "splent_feature_apikeys": {
-      "entry": "splent_io/splent_feature_apikeys@v0.12.1",
+      "entry": "splent_io/splent_feature_apikeys@v0.12.2",
       "extensible": {
         "services": [
           "ApiTokenService"
@@ -874,6 +884,38 @@
         "models": [],
         "hooks": [],
         "routes": true
+      }
+    },
+    "splent_feature_reset": {
+      "entry": "splent_io/splent_feature_reset@v2.4.1",
+      "extensible": {
+        "services": [
+          "ResetService"
+        ],
+        "templates": [
+          "forgot/forgot.html",
+          "forgot/link_invalid.html",
+          "forgot/reset_password.html",
+          "hooks/reset_link.html"
+        ],
+        "models": [
+          "ResetToken"
+        ],
+        "hooks": [
+          "auth.login.form_footer",
+          "layout.scripts",
+          "reset.form_fields"
+        ],
+        "routes": true
+      },
+      "config_schema": {
+        "RESET_TOKEN_MAX_AGE": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 3600,
+          "min": 1,
+          "help": "Seconds a reset link works."
+        }
       }
     }
   }
