@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.2.25",
+      "entry": "splent_io/splent_feature_reservations@v0.2.26",
       "extensible": {
         "services": [
           "ReservationService"
@@ -501,7 +501,7 @@
       }
     },
     "splent_feature_node_monitor": {
-      "entry": "splent_io/splent_feature_node_monitor@v0.1.2",
+      "entry": "splent_io/splent_feature_node_monitor@v0.1.5",
       "extensible": {
         "services": [
           "NodeMonitorService"
@@ -510,9 +510,12 @@
           "node_monitor/index.html"
         ],
         "models": [
-          "NodeSample"
+          "NodeSample",
+          "NodeSpec"
         ],
-        "hooks": [],
+        "hooks": [
+          "node_monitor.machine.specs"
+        ],
         "routes": true
       }
     },
@@ -531,7 +534,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.37",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.40",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -549,6 +552,7 @@
           "CachedModel",
           "LabIncident",
           "LabSession",
+          "NodeImage",
           "SavedSession",
           "SessionResume",
           "StartTime"
