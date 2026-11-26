@@ -534,7 +534,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.1.40",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.1.41",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -559,6 +559,15 @@
         ],
         "hooks": [],
         "routes": true
+      },
+      "config_schema": {
+        "LAB_SESSIONS_VSCODE_TUNNELS": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": false,
+          "label": "Open sessions in desktop VS Code",
+          "help": "Lets each session's owner run a VS Code tunnel in their lab and reach it from their own VS Code, signing in with GitHub. The connection goes through Microsoft's tunnel service, not through the portal's gateway. Turning it off closes the tunnels that are open."
+        }
       }
     },
     "splent_feature_mail": {
