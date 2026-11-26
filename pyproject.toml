@@ -68,6 +68,9 @@ MAIL_LAYOUT = "branded"
 # Abrir una sesión en el VS Code de escritorio (túnel de VS Code, por el servicio
 # de Microsoft y con la cuenta de GitHub de cada uno). Se puede apagar en Ajustes.
 LAB_SESSIONS_VSCODE_TUNNELS = true
+# La hora del portal y de sus tareas programadas, dicha aquí y no dejada al
+# valor por defecto del framework.
+TIMEZONE = "Europe/Madrid"
 
 [tool.splent.runtime]
 splent_framework = "1.37.0"
