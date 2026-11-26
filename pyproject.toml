@@ -65,6 +65,9 @@ AUTH_LOGIN_LAYOUT = "outside.html"
 SITE_BREADCRUMBS = "off"
 # Correos con el nombre y el color del portal, y los enlaces como botones
 MAIL_LAYOUT = "branded"
+# Abrir una sesión en el VS Code de escritorio (túnel de VS Code, por el servicio
+# de Microsoft y con la cuenta de GitHub de cada uno). Se puede apagar en Ajustes.
+LAB_SESSIONS_VSCODE_TUNNELS = true
 
 [tool.splent.runtime]
 splent_framework = "1.37.0"
