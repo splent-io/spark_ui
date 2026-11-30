@@ -33,7 +33,7 @@ markdown-it-py==4.3.0
 MarkupSafe==3.0.4
 mdit-py-plugins==0.7.0
 mdurl==0.1.2
-msgspec==0.22.0
+msgspec==0.23.0
 nh3==0.3.8
 packaging==26.4
 paramiko==4.0.0
