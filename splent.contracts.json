@@ -534,7 +534,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.2.1",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.3.0",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -552,7 +552,9 @@
           "CachedModel",
           "LabIncident",
           "LabSession",
+          "ModelInstall",
           "NodeImage",
+          "NodeRuntime",
           "SavedSession",
           "SessionResume",
           "StartTime"
