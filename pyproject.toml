@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spark_ui"
-version = "0.4.2"
+version = "0.4.3"
 description = "spark_ui is an app built with SPLENT (https://www.splent.io)"
 readme = "README.md"
 requires-python = ">=3.13"
