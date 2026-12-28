@@ -1,4 +1,4 @@
-# splent-generated sha256 eba99ed7488a2265cbceccf575f3a87b1c9a8e8f2e099603d844b12813ea8e4f
+# splent-generated sha256 624b578c2f3ffbd872ad7be01866aaabbe5174870a2d496335941a0bb0ea0ea2
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -19,10 +19,15 @@
 # in this configuration.
 name: SPLENT validate
 
+# The product's README.md is text for people and nothing here reads it, so a
+# push that changes only that file does not run a quarter of an hour of tests.
+# deploy/README.md is generated, and a change to it still runs them.
 on:
   push:
     branches: [main]
+    paths-ignore: [README.md]
   pull_request:
+    paths-ignore: [README.md]
   workflow_dispatch:
 
 # Without this the forge cancels a run of the workflow when the next push
