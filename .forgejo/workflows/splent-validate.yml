@@ -1,4 +1,4 @@
-# splent-generated sha256 624b578c2f3ffbd872ad7be01866aaabbe5174870a2d496335941a0bb0ea0ea2
+# splent-generated sha256 641562fcab1fe0962fe22b3bca12035c83306c8fa545bdfe1a3fff11ba2d1884
 # Written by splent (product:create, product:sync-template --ci). While
 # it stays as written, which the line above records, the commands that
 # change the product's features rewrite it. Once edited it is left
@@ -54,9 +54,13 @@ jobs:
       # The runner has no SSH key, so clones go straight to HTTPS.
       SPLENT_CLONE_TRANSPORT: https
     steps:
+      # With the tags. product:build names the image a release published
+      # only for a product with a v* tag, and a checkout of one commit has
+      # none, so the bundle it wrote built the image instead.
       - uses: actions/checkout@v4
         with:
           path: spark_ui
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -80,6 +84,13 @@ jobs:
 
       - name: Generate the deploy artifacts
         run: splent product:build --no-image
+
+      # A tag is a name its publisher can move, so an image run by redis:7.4
+      # or nginx:latest is other bytes on another day, from the same commit.
+      # The step is marked failed when one floats, and the job goes on.
+      - name: Every image the product deploys is pinned by digest
+        continue-on-error: true
+        run: splent check:images --strict
 
       # What the build writes is versioned, so a host deploys from a clone.
       # A change to the features or the configuration that skipped
@@ -197,9 +208,12 @@ jobs:
 
       # The framework and CLI versions [tool.splent.runtime] pins, as the
       # production image installs them, with the framework's dev extra for
-      # pytest. Third-party packages follow docker/requirements.lock.
+      # pytest. Third-party packages follow docker/requirements.lock. uv is
+      # installed first, outside the lock: feature:pip-install installs the
+      # features with it, because only uv applies docker/requirements.overrides.
       - name: Install what the product runs
         run: |
+          pip install --quiet uv
           lock=spark_ui/docker/requirements.lock
           if [ -f "$lock" ]; then export PIP_CONSTRAINT="$PWD/$lock"; fi
           python3 - <<'PY' > runtime.txt

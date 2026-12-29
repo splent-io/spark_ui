@@ -2,7 +2,7 @@
   "format": 1,
   "features": {
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.28.2",
+      "entry": "splent_io/splent_feature_auth@v1.30.1",
       "extensible": {
         "services": [
           "AuthenticationService",
@@ -220,7 +220,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.17.1",
+      "entry": "splent_io/splent_feature_theme@v0.18.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -306,7 +306,7 @@
       }
     },
     "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.6.1",
+      "entry": "splent_io/splent_feature_settings@v0.9.0",
       "extensible": {
         "services": [
           "SettingsService"
@@ -325,7 +325,7 @@
       }
     },
     "splent_feature_session_filesystem": {
-      "entry": "splent_io/splent_feature_session_filesystem@v1.3.0",
+      "entry": "splent_io/splent_feature_session_filesystem@v1.3.1",
       "extensible": {
         "services": [],
         "templates": [],
@@ -364,7 +364,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.6.1",
+      "entry": "splent_io/splent_feature_signup@v0.7.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -395,7 +395,7 @@
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.10.4",
+      "entry": "splent_io/splent_feature_admin@v1.11.0",
       "extensible": {
         "services": [
           "AdminService"
@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.3.0",
+      "entry": "splent_io/splent_feature_reservations@v0.4.0",
       "extensible": {
         "services": [
           "ReservationService"
@@ -501,7 +501,7 @@
       }
     },
     "splent_feature_node_monitor": {
-      "entry": "splent_io/splent_feature_node_monitor@v0.1.5",
+      "entry": "splent_io/splent_feature_node_monitor@v0.1.6",
       "extensible": {
         "services": [
           "NodeMonitorService"
@@ -534,7 +534,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.3.1",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.4.0",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -566,7 +566,7 @@
       }
     },
     "splent_feature_mail": {
-      "entry": "splent_io/splent_feature_mail@v1.8.0",
+      "entry": "splent_io/splent_feature_mail@v1.10.1",
       "extensible": {
         "services": [
           "MailService"
@@ -656,6 +656,20 @@
             "branded"
           ]
         }
+      },
+      "schedule": {
+        "retry": {
+          "command": "retry",
+          "cron": "*/15 * * * *",
+          "timeout": 840,
+          "help": "Send again what lost its retries."
+        },
+        "purge": {
+          "command": "purge",
+          "cron": "20 4 * * *",
+          "timeout": 1800,
+          "help": "Drop the outbox entries older than MAIL_OUTBOX_KEEP_DAYS."
+        }
       }
     },
     "splent_feature_alerts": {
@@ -671,7 +685,7 @@
       }
     },
     "splent_feature_autodeploy": {
-      "entry": "splent_io/splent_feature_autodeploy@v0.5.1",
+      "entry": "splent_io/splent_feature_autodeploy@v0.6.0",
       "extensible": {
         "services": [
           "AutodeployService"
@@ -722,7 +736,7 @@
       }
     },
     "splent_feature_apikeys": {
-      "entry": "splent_io/splent_feature_apikeys@v0.12.2",
+      "entry": "splent_io/splent_feature_apikeys@v0.15.0",
       "extensible": {
         "services": [
           "ApiTokenService"
@@ -881,6 +895,20 @@
           "pattern": "[A-Za-z0-9!#$%&'*+.^_`|~-]+",
           "help": "Request headers besides Authorization: Bearer that carry the raw token."
         }
+      },
+      "schedule": {
+        "notify-expiring": {
+          "command": "notify-expiring",
+          "cron": "40 3 * * *",
+          "timeout": 1800,
+          "help": "Mail the owners of the tokens about to expire."
+        },
+        "purge": {
+          "command": "purge",
+          "cron": "50 3 * * 0",
+          "timeout": 1800,
+          "help": "Delete the tokens revoked or expired long ago."
+        }
       }
     },
     "splent_feature_mcp": {
@@ -896,7 +924,7 @@
       }
     },
     "splent_feature_reset": {
-      "entry": "splent_io/splent_feature_reset@v2.4.2",
+      "entry": "splent_io/splent_feature_reset@v2.6.0",
       "extensible": {
         "services": [
           "ResetService"
@@ -928,7 +956,7 @@
       }
     },
     "splent_feature_workgroups": {
-      "entry": "splent_io/splent_feature_workgroups@v0.2.1",
+      "entry": "splent_io/splent_feature_workgroups@v0.2.2",
       "extensible": {
         "services": [
           "WorkgroupsService"
