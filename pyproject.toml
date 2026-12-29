@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spark_ui"
-version = "0.4.5"
+version = "0.5.0"
 description = "The booking portal of a laboratory's shared machines, with a calendar of reservations, sessions on each machine and storage per person."
 readme = "README.md"
 requires-python = ">=3.13"
