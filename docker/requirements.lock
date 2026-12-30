@@ -24,7 +24,7 @@ Flask==3.1.0
 greenlet==3.5.6
 gunicorn==23.0.0
 idna==3.22
-invoke==3.0.3
+invoke==3.0.4
 itsdangerous==2.2.0
 Jinja2==3.1.6
 linkify-it-py==2.2.3

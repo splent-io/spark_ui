@@ -2,7 +2,7 @@
   "format": 1,
   "features": {
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.30.1",
+      "entry": "splent_io/splent_feature_auth@v1.30.2",
       "extensible": {
         "services": [
           "AuthenticationService",
@@ -189,7 +189,7 @@
       }
     },
     "splent_feature_public": {
-      "entry": "splent_io/splent_feature_public@v1.13.0",
+      "entry": "splent_io/splent_feature_public@v1.13.1",
       "extensible": {
         "services": [],
         "templates": [
@@ -220,7 +220,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.18.0",
+      "entry": "splent_io/splent_feature_theme@v0.20.1",
       "extensible": {
         "services": [],
         "templates": [
@@ -306,7 +306,7 @@
       }
     },
     "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.9.0",
+      "entry": "splent_io/splent_feature_settings@v0.9.1",
       "extensible": {
         "services": [
           "SettingsService"
@@ -325,7 +325,7 @@
       }
     },
     "splent_feature_session_filesystem": {
-      "entry": "splent_io/splent_feature_session_filesystem@v1.3.1",
+      "entry": "splent_io/splent_feature_session_filesystem@v1.3.2",
       "extensible": {
         "services": [],
         "templates": [],
@@ -364,7 +364,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.7.0",
+      "entry": "splent_io/splent_feature_signup@v0.7.1",
       "extensible": {
         "services": [],
         "templates": [
@@ -395,7 +395,7 @@
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.11.0",
+      "entry": "splent_io/splent_feature_admin@v1.11.2",
       "extensible": {
         "services": [
           "AdminService"
@@ -435,7 +435,7 @@
       }
     },
     "splent_feature_reservations": {
-      "entry": "splent_io/splent_feature_reservations@v0.4.0",
+      "entry": "splent_io/splent_feature_reservations@v0.4.2",
       "extensible": {
         "services": [
           "ReservationService"
@@ -501,7 +501,7 @@
       }
     },
     "splent_feature_node_monitor": {
-      "entry": "splent_io/splent_feature_node_monitor@v0.1.6",
+      "entry": "splent_io/splent_feature_node_monitor@v0.1.7",
       "extensible": {
         "services": [
           "NodeMonitorService"
@@ -534,7 +534,7 @@
       }
     },
     "splent_feature_lab_sessions": {
-      "entry": "splent_io/splent_feature_lab_sessions@v0.4.0",
+      "entry": "splent_io/splent_feature_lab_sessions@v0.4.1",
       "extensible": {
         "services": [
           "LabSessionService"
@@ -566,7 +566,7 @@
       }
     },
     "splent_feature_mail": {
-      "entry": "splent_io/splent_feature_mail@v1.10.1",
+      "entry": "splent_io/splent_feature_mail@v1.10.2",
       "extensible": {
         "services": [
           "MailService"
@@ -685,7 +685,7 @@
       }
     },
     "splent_feature_autodeploy": {
-      "entry": "splent_io/splent_feature_autodeploy@v0.6.0",
+      "entry": "splent_io/splent_feature_autodeploy@v0.6.1",
       "extensible": {
         "services": [
           "AutodeployService"
@@ -736,7 +736,7 @@
       }
     },
     "splent_feature_apikeys": {
-      "entry": "splent_io/splent_feature_apikeys@v0.15.0",
+      "entry": "splent_io/splent_feature_apikeys@v0.15.1",
       "extensible": {
         "services": [
           "ApiTokenService"
@@ -924,7 +924,7 @@
       }
     },
     "splent_feature_reset": {
-      "entry": "splent_io/splent_feature_reset@v2.6.0",
+      "entry": "splent_io/splent_feature_reset@v2.6.1",
       "extensible": {
         "services": [
           "ResetService"
