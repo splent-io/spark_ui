@@ -1,6 +1,6 @@
 services:
   spark_ui_web_deploy:
-    image: spark_ui:0.5.0
+    image: spark_ui:0.6.0
     build:
       context: ..
       dockerfile: docker/Dockerfile.spark_ui.prod
