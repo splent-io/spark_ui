@@ -2,7 +2,7 @@
   "format": 1,
   "features": {
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.30.2",
+      "entry": "splent_io/splent_feature_auth@v1.31.0",
       "extensible": {
         "services": [
           "AuthenticationService",
@@ -364,7 +364,7 @@
       }
     },
     "splent_feature_signup": {
-      "entry": "splent_io/splent_feature_signup@v0.7.1",
+      "entry": "splent_io/splent_feature_signup@v0.8.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -924,7 +924,7 @@
       }
     },
     "splent_feature_reset": {
-      "entry": "splent_io/splent_feature_reset@v2.6.1",
+      "entry": "splent_io/splent_feature_reset@v2.7.0",
       "extensible": {
         "services": [
           "ResetService"
